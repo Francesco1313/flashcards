@@ -8,6 +8,11 @@ interface FlashcardProps {
   showButtons?: boolean;
 }
 
+/**
+ * Flashcard component with 3D flip animation
+ * Displays Spanish word on front, English translation on back
+ * Supports keyboard navigation and answer tracking
+ */
 const Flashcard: React.FC<FlashcardProps> = ({ 
   spanish, 
   english, 
@@ -16,10 +21,17 @@ const Flashcard: React.FC<FlashcardProps> = ({
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
 
+  /**
+   * Toggles the card flip state
+   */
   const handleFlip = () => {
     setIsFlipped(!isFlipped);
   };
 
+  /**
+   * Handles keyboard events for accessibility
+   * Enter or Space key flips the card
+   */
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -27,6 +39,10 @@ const Flashcard: React.FC<FlashcardProps> = ({
     }
   };
 
+  /**
+   * Handles user's answer selection (right or wrong)
+   * Resets the card flip state after answering
+   */
   const handleAnswer = (isCorrect: boolean) => {
     if (onAnswer) {
       onAnswer(isCorrect);

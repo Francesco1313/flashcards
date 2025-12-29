@@ -1,7 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BookOpen, Brain, BarChart3 } from 'lucide-react';
+import { NavigationButton } from '../components/NavigationButton';
+import { ROUTES } from '../constants/routes';
 
+/**
+ * Home page component
+ * Displays welcome message and navigation buttons for different app modes
+ */
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
 
@@ -14,47 +20,32 @@ const HomePage: React.FC = () => {
         </div>
         
         <div className="p-8 space-y-4">
-          <button
-            onClick={() => navigate('/study')}
-            className="w-full flex items-center p-4 bg-white border-2 border-indigo-100 rounded-xl hover:border-indigo-500 hover:shadow-md transition-all group text-left"
-            aria-label="Start Study Mode"
-          >
-            <div className="bg-indigo-100 p-3 rounded-lg group-hover:bg-indigo-600 transition-colors">
-              <BookOpen className="w-6 h-6 text-indigo-600 group-hover:text-white" />
-            </div>
-            <div className="ml-4">
-              <h2 className="text-lg font-semibold text-gray-800">Study Mode</h2>
-              <p className="text-sm text-gray-500">Learn new words and review</p>
-            </div>
-          </button>
+          <NavigationButton
+            icon={BookOpen}
+            title="Study Mode"
+            description="Learn new words and review"
+            onClick={() => navigate(ROUTES.STUDY)}
+            colorScheme="indigo"
+            ariaLabel="Start Study Mode"
+          />
 
-          <button
-            onClick={() => navigate('/quiz')}
-            className="w-full flex items-center p-4 bg-white border-2 border-purple-100 rounded-xl hover:border-purple-500 hover:shadow-md transition-all group text-left"
-            aria-label="Start Quiz Mode"
-          >
-            <div className="bg-purple-100 p-3 rounded-lg group-hover:bg-purple-600 transition-colors">
-              <Brain className="w-6 h-6 text-purple-600 group-hover:text-white" />
-            </div>
-            <div className="ml-4">
-              <h2 className="text-lg font-semibold text-gray-800">Quiz Mode</h2>
-              <p className="text-sm text-gray-500">Test your knowledge</p>
-            </div>
-          </button>
+          <NavigationButton
+            icon={Brain}
+            title="Quiz Mode"
+            description="Test your knowledge"
+            onClick={() => navigate(ROUTES.QUIZ)}
+            colorScheme="purple"
+            ariaLabel="Start Quiz Mode"
+          />
 
-          <button
-            onClick={() => navigate('/stats')}
-            className="w-full flex items-center p-4 bg-white border-2 border-emerald-100 rounded-xl hover:border-emerald-500 hover:shadow-md transition-all group text-left"
-            aria-label="View Statistics"
-          >
-            <div className="bg-emerald-100 p-3 rounded-lg group-hover:bg-emerald-600 transition-colors">
-              <BarChart3 className="w-6 h-6 text-emerald-600 group-hover:text-white" />
-            </div>
-            <div className="ml-4">
-              <h2 className="text-lg font-semibold text-gray-800">Statistics</h2>
-              <p className="text-sm text-gray-500">Track your progress</p>
-            </div>
-          </button>
+          <NavigationButton
+            icon={BarChart3}
+            title="Statistics"
+            description="Track your progress"
+            onClick={() => navigate(ROUTES.STATS)}
+            colorScheme="emerald"
+            ariaLabel="View Statistics"
+          />
         </div>
         
         <div className="bg-gray-50 p-4 text-center text-sm text-gray-500">
