@@ -10,6 +10,7 @@ const FlashcardStudyPage: React.FC = () => {
   
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [wrongCards, setWrongCards] = useState<string[]>([]);
+  const [sessionComplete, setSessionComplete] = useState(false);
 
   const categoryCards = useMemo(() => {
     if (!categoryId) return [];
@@ -26,16 +27,15 @@ const FlashcardStudyPage: React.FC = () => {
       setWrongCards(prev => [...prev, currentCard.id]);
     }
 
-    // Move to next card
-    if (currentCardIndex < categoryCards.length - 1) {
-      setCurrentCardIndex(prev => prev + 1);
+    // Check if this was the last card
+    if (currentCardIndex >= categoryCards.length - 1) {
+      // Mark session as complete after answering the last card
+      setSessionComplete(true);
     } else {
-      // Session complete - could navigate to a completion screen
-      // For now, just stay on the last card
+      // Move to next card
+      setCurrentCardIndex(prev => prev + 1);
     }
   };
-
-  const isSessionComplete = currentCardIndex >= categoryCards.length - 1;
 
   if (!categoryInfo) {
     return (
@@ -85,7 +85,7 @@ const FlashcardStudyPage: React.FC = () => {
             Card {currentCardIndex + 1} of {categoryCards.length}
           </p>
           
-          {isSessionComplete && (
+          {sessionComplete && (
             <div className="mt-6 p-6 bg-white rounded-xl shadow-lg max-w-md">
               <div className="flex items-center justify-center mb-4">
                 <CheckCircle2 className="w-12 h-12 text-emerald-500" />
@@ -110,6 +110,7 @@ const FlashcardStudyPage: React.FC = () => {
                   onClick={() => {
                     setCurrentCardIndex(0);
                     setWrongCards([]);
+                    setSessionComplete(false);
                   }}
                   className="px-6 py-2 bg-indigo-600 text-white font-semibold rounded-lg hover:bg-indigo-700 transition-colors"
                 >

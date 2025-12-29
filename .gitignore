@@ -12,6 +12,26 @@ dist
 dist-ssr
 *.local
 
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+*.trace
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Coverage reports
+coverage/
+*.lcov
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
